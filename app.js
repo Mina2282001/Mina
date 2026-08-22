@@ -873,9 +873,10 @@ async function loadAllData() {
   } catch (error) {
     completed = true;
     clearTimeout(fallbackTimer);
-    console.error(error);
+    console.error('Firestore load failed:', error);
     setLoadingVisible(false);
-    showBanner('Could not load data from Firestore yet. Your page is still available.', 'error');
+    const detail = (error && (error.code || error.message)) ? ` (${error.code || error.message})` : '';
+    showBanner(`Could not load data from Firestore yet${detail}. Your page is still available.`, 'error');
   }
 }
 
